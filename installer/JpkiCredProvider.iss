@@ -36,12 +36,20 @@ Source: "stage\SecretManager.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "set-runas.ps1"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
+; スタートメニュー（JpkiCredProviderフォルダ内）
 Name: "{group}\マイナンバーカードのサインイン設定"; Filename: "{app}\SecretManager.exe"
 Name: "{group}\アンインストール"; Filename: "{uninstallexe}"
+; すべてのアプリの直下（フォルダを開かずに見つけられる）
+Name: "{commonprograms}\マイナンバーカードでサインイン アンインストール"; Filename: "{uninstallexe}"
+; デスクトップ（すべてのユーザー）
+Name: "{commondesktop}\マイナンバーカードのサインイン設定"; Filename: "{app}\SecretManager.exe"
+Name: "{commondesktop}\マイナンバーカードでサインイン アンインストール"; Filename: "{uninstallexe}"
 
 [Run]
 ; ショートカットを「管理者として実行」に設定する（設定画面は管理者権限が必要なため）
 Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\set-runas.ps1"" -ShortcutPath ""{group}\マイナンバーカードのサインイン設定.lnk"""; Flags: runhidden waituntilterminated
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\set-runas.ps1"" -ShortcutPath ""{commondesktop}\マイナンバーカードのサインイン設定.lnk"""; Flags: runhidden waituntilterminated
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\set-runas.ps1"" -ShortcutPath ""{commondesktop}\マイナンバーカードでサインイン アンインストール.lnk"""; Flags: runhidden waituntilterminated
 Filename: "{app}\SecretManager.exe"; Description: "サインインに使うユーザー名とパスワードを設定する"; Flags: postinstall nowait skipifsilent
 
 [Registry]
