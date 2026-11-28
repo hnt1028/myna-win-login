@@ -1,4 +1,6 @@
 # ビルド成果物・一時ファイル
+installer/stage/
+installer/output/
 bin/
 obj/
 publish/
