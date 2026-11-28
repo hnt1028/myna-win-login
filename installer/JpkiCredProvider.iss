@@ -2,7 +2,7 @@
 ; ビルド: build-installer.ps1 を実行すると、stage フォルダの成果物からこの設定でセットアップを作成します。
 
 #define AppName "マイナンバーカードでサインイン"
-#define AppVersion "0.1.0"
+#define AppVersion "1.0.0"
 #define AppPublisher "JpkiCredProvider"
 
 [Setup]
