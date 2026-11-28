@@ -8,8 +8,13 @@ $stage = Join-Path $PSScriptRoot 'stage'
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 
 # 1) Build the Credential Provider DLL with MSVC
-$vcvars = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
-if (-not (Test-Path $vcvars)) { throw 'Visual Studio Build Tools not found.' }
+# Locate Visual Studio (Build Tools or full edition) with the C++ toolset via vswhere.
+$vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+if (-not (Test-Path $vswhere)) { throw 'vswhere.exe not found (Visual Studio installer missing).' }
+$vsPath = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+if (-not $vsPath) { throw 'Visual Studio with the C++ toolset not found.' }
+$vcvars = Join-Path $vsPath 'VC\Auxiliary\Build\vcvars64.bat'
+if (-not (Test-Path $vcvars)) { throw 'vcvars64.bat not found.' }
 $credDir = Join-Path $root 'CredProvider'
 $cmd = "`"$vcvars`" >nul && cd /d `"$credDir`" && cl /nologo /utf-8 /EHsc /W3 /LD /DUNICODE /D_UNICODE CredProvider.cpp CardAuth.cpp /Fe:`"$stage\JpkiCredProvider.dll`" /link /DEF:CredProvider.def winscard.lib bcrypt.lib crypt32.lib advapi32.lib ole32.lib credui.lib secur32.lib"
 cmd /c $cmd
