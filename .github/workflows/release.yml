@@ -2,9 +2,16 @@
 name: Build installer
 
 on:
+  # 下書き（Draft）の作成時と、公開時の両方で動く
   release:
-    types: [published]
+    types: [created, published]
+  # 手動実行。tag に、インストーラーを添付したいリリースのタグを指定する
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach the installer to (e.g. v1.0.0)'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -34,10 +41,9 @@ jobs:
           name: JpkiCredProviderSetup
           path: installer/output/*.exe
 
-      - name: Attach installer to the release
-        if: github.event_name == 'release'
+      - name: Attach installer to the release (draft or published)
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: gh release upload $env:TAG installer/output/*.exe --clobber
