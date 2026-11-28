@@ -1,0 +1,14 @@
+# ビルド成果物・一時ファイル
+bin/
+obj/
+publish/
+*.dll
+*.exe
+*.lib
+*.exp
+*.pdb
+*.obj
+*.log
+*.user
+.vs/
+.vscode/
