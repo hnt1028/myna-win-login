@@ -32,12 +32,16 @@ Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
 Source: "stage\JpkiCredProvider.dll"; DestDir: "{app}"; Flags: ignoreversion regserver
 ; 保存するユーザー名・パスワードの設定GUI（管理者として実行される）
 Source: "stage\SecretManager.exe"; DestDir: "{app}"; Flags: ignoreversion
+; スタートメニューのショートカットに「管理者として実行」を設定するスクリプト
+Source: "set-runas.ps1"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\マイナンバーカードのサインイン設定"; Filename: "{app}\SecretManager.exe"
 Name: "{group}\アンインストール"; Filename: "{uninstallexe}"
 
 [Run]
+; ショートカットを「管理者として実行」に設定する（設定画面は管理者権限が必要なため）
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\set-runas.ps1"" -ShortcutPath ""{group}\マイナンバーカードのサインイン設定.lnk"""; Flags: runhidden waituntilterminated
 Filename: "{app}\SecretManager.exe"; Description: "サインインに使うユーザー名とパスワードを設定する"; Flags: postinstall nowait skipifsilent
 
 [Registry]
