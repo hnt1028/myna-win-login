@@ -14,7 +14,7 @@
 ### コミットとpush
 - コミットメッセージは日本語。末尾に `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>` を付ける。
 - コミットの作成者は、Git のグローバル設定（Hinata Hirase）を使う。ローカルに仮の設定を残さない。
-- `main` へのpushは、公開の内容を確認してから行う。公開後の履歴は書き換えない。
+- `master` へのpushは、公開の内容を確認してから行う。公開後の履歴は書き換えない。
 - 秘密情報（暗証番号、パスワード、証明書の実データ、個人情報）をコミットしない。`.gitignore` の対象（`bin/`、`obj/`、`publish/`、`installer/stage/`、`installer/output/`、`*.exe`、`*.dll` など）も含めない。
 
 ### カードの読み取りと暗証番号（最重要）
